@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fhi\u002Frigveda\u002F[book]","\u002Fhi\u002Frigveda\u002F[book]\u002F[hymn]","\u002Frigveda\u002F[book]","\u002Frigveda\u002F[book]\u002F[hymn]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

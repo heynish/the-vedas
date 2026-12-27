@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://heynish.github.io/the-vedas/sitemap.xml
