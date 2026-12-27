@@ -15,6 +15,17 @@ Hermann Oldenberg, Vedic Hymns, Part 2, Oxford 1897
 CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/
 Changed here: the first word of a hymn is no longer in capitals.
 
+== Sanskrit text of the Samaveda (Kauthuma), the White Yajurveda (Madhyandina), the Black Yajurveda (Taittiriya Samhita) and the Atharvaveda (Shaunaka), Sanskrit Wikisource and its contributors, https://sa.wikisource.org
+CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+Changed here: accents left out, misprints corrected with the help of other copies, verses numbered in one way, written in Latin letters. This changed text may be used under the same licence.
+
+== English translations of these three Vedas, in the public domain
+Ralph T. H. Griffith, The Hymns of the Samaveda, Benares 1893
+Ralph T. H. Griffith, The Texts of the White Yajurveda, Benares 1899
+Ralph T. H. Griffith, The Hymns of the Atharva-Veda, Benares 1895 to 1896
+Arthur Berriedale Keith, The Veda of the Black Yajus School entitled Taittiriya Sanhita, Cambridge, Massachusetts 1914
+Changed here: mistakes from scanning corrected, lines that the old book shortens with "etc." written out in some places, a few lines added by us and marked on the page.
+
 == Wood on the wheel, Poly Haven, https://polyhaven.com, CC0
 == Stars, Hipparcos catalogue, ESA
 == Milky Way, Deep Star Maps, NASA/Goddard Space Flight Center Scientific Visualization Studio

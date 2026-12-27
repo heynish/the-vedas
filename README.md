@@ -1,6 +1,6 @@
 # What did the Vedas notice about the world?
 
-Five moving pictures from the Vedas and the whole Rigveda, in English and Hindi.
+Five moving pictures from the Vedas, and all four Vedas to read in Sanskrit, Latin letters and English. The pages come in English and Hindi.
 
 https://heynish.github.io/the-vedas/
 
