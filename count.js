@@ -1,0 +1,23 @@
+// Google Analytics, on the public address only. In Europe visitors get a question first, and nothing is loaded until they say yes (same as easypanchang.com and swissmaps.org).
+// The answer is kept in the browser as "count", yes or no. The About page can change it, for everybody. scripts/site.mjs puts this file into every page when content/count.json has an ID. ?ask shows the question anywhere.
+(() => {
+  const ID = 'G-4PX8MC1FKS', HOST = 'easyvedas.com', BASE = '', hi = document.documentElement.lang === 'hi', EUROPE = /^(Europe|Arctic)\/|^Atlantic\/(Azores|Madeira|Canary|Faroe|Faeroe|Reykjavik)|^Asia\/(Nicosia|Famagusta)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/');
+  const T = hi ? { q: 'क्या हम आपका यहाँ आना गिन सकते हैं?', why: 'इसके लिए Google Analytics आपके ब्राउज़र में कुकीज़ सेव करेगा।', yes: 'हाँ', no: 'नहीं', more: 'और जानें', on: 'आपका यहाँ आना गिना जाता है।', off: 'आपका यहाँ आना नहीं गिना जाता।', stop: 'मेरा आना मत गिनिए', start: 'मेरा आना गिनिए' }
+    : { q: 'Is it OK to count your visit?', why: 'Google Analytics would save cookies in your browser for this.', yes: 'Yes', no: 'No', more: 'Learn more', on: 'Your visits are counted.', off: 'Your visits are not counted.', stop: 'Do not count my visits', start: 'Count my visits' };
+  const read = () => { try { return localStorage.getItem('count'); } catch { } }, counted = () => read() === 'yes' || (read() !== 'no' && !EUROPE); let on = false, ask;
+  const load = () => { window['ga-disable-' + ID] = false; if (on || location.hostname !== HOST) return; on = true; window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID; document.head.append(s); };
+  const choose = (yes) => { try { localStorage.setItem('count', yes ? 'yes' : 'no'); } catch { } if (ask) { ask.remove(); ask = null; document.body.style.paddingBottom = ''; } if (yes) return load(); window['ga-disable-' + ID] = true;
+    for (const c of document.cookie.split('; ')) { const n = c.split('=')[0]; if (/^_ga/.test(n)) for (const d of ['', '; domain=' + location.hostname, '; domain=.' + location.hostname]) document.cookie = `${n}=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT${d}`; } };
+  const start = () => {
+    const box = document.getElementById('count'), say = () => { if (box) { box.firstElementChild.textContent = counted() ? T.on : T.off; box.lastElementChild.textContent = counted() ? T.stop : T.start; box.hidden = false; } }; // the switch on the About page
+    if (box) { box.lastElementChild.onclick = () => { choose(!counted()); say(); }; say(); }
+    const show = /[?&]ask\b/.test(location.search); if (counted() && !show) return load(); if (!show && (read() || location.hostname !== HOST)) return;
+    ask = document.createElement('section'); ask.id = 'ask-count'; ask.setAttribute('aria-label', T.q);
+    ask.innerHTML = `<style>#ask-count{position:fixed;z-index:99;right:24px;bottom:24px;width:390px;padding:20px 22px 22px;background:#fffaf0;color:#1b1512;border-radius:6px;box-shadow:0 8px 40px rgba(27,21,18,.35);font-size:18px;line-height:1.45}#ask-count p{margin:0}#ask-count b{display:block;font-weight:600}#ask-count a{white-space:nowrap}#ask-count div{display:flex;gap:12px;margin-top:16px}#ask-count button{flex:1;font-family:inherit;font-size:18px;font-weight:600;line-height:1.3;margin:0;padding:12px 0;border:0;border-radius:4px;background:#1b1512;color:#fff0c2;cursor:pointer}#ask-count button:hover{background:#8f1f1a}#ask-count :focus-visible{outline:3px solid #1c2757;outline-offset:3px}@media(max-width:860px){#ask-count{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;padding:14px 16px 16px;font-size:16px}#ask-count div{margin-top:12px}#ask-count button{padding:11px 0;font-size:16px}}@media print{#ask-count{display:none}}</style><p><b>${T.q}</b> ${T.why} <a href="${BASE}${hi ? '/hi' : ''}/about/#privacy">${T.more}</a></p><div><button data-c="1">${T.yes}</button><button data-c="">${T.no}</button></div>`;
+    ask.onclick = (e) => { const x = e.target.closest('button'); if (x) { choose(!!x.dataset.c); say(); } }; document.body.append(ask);
+    if (innerWidth <= 860) document.body.style.paddingBottom = `${ask.offsetHeight + 24}px`; // on phones the end of the page stays free while the question is open
+  };
+  // the pages with a moving picture build themselves first, then the question comes
+  if (document.querySelector('.story')) addEventListener('load', () => setTimeout(start, 400)); else start();
+})();
