@@ -31,6 +31,13 @@ Changed here: mistakes from scanning corrected, lines that the old book shortens
 == Milky Way, Deep Star Maps, NASA/Goddard Space Flight Center Scientific Visualization Studio
 == Plants, cut out of old plant books in the public domain
 Köhler, Medizinal-Pflanzen, 1887. Thomé, Flora von Deutschland, 1885. Roxburgh, Plants of the Coast of Coromandel, 1798. Blanco, Flora de Filipinas, 1877 to 1883. Flora Batava. Ferns British and Exotic. Hoola van Nooten, Fleurs, fruits et feuillages choisis de l'île de Java. M. A. Burnett, about 1843, Wellcome Collection. Charles Inglis, The Agricultural Journal of India, 1920.
+== Old pictures on the front page, in the public domain
+Wellcome Collection, London: a drawing of the body with Sanskrit names, Nepal, about 1800 (L0079472). A doctor taking the pulse, gouache (V0045328). A carpenter, watercolour, Delhi (V0045529). Grains in Guzerat, W. Hooker after J. Forbes (V0043045ER).
+Frogs, J. E. Gray and T. Hardwicke, Illustrations of Indian Zoology, London 1830 to 1834.
+Changed here: cut out, colours a little stronger, a shadow added.
+== Eclipse of August 21, 2017, NASA/Aubrey Gemignani, NHQ201708210100
+Changed here: cut out, the sky around the glow left out.
+== The bricks, the dice nuts, the house and the star cloth on the front page are our own drawings. The stars on the cloth follow the Hipparcos catalogue.
 
 == Programs
 three.js, https://github.com/mrdoob/three.js, Copyright (c) 2010-2026 three.js authors
